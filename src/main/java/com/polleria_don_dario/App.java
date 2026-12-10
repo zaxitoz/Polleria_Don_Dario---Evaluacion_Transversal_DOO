@@ -1,5 +1,6 @@
 package com.polleria_don_dario;
 
+import com.polleria_don_dario.controller.MainController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,11 +11,12 @@ import java.io.IOException;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
+        Navegador.setStage(stage);
+        //Ya que estan "pasados por referencia" pueden modificarse fuera de la funcion (Navegador en este caso)
+        stage.setMinHeight(600);
+        stage.setMinWidth(800);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("view/hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
+        MainController controlador = Navegador.navegar("main-view.fxml", "Pedidos");
         stage.show();
     }
 }
