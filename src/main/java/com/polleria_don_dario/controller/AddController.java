@@ -5,9 +5,15 @@ import javafx.fxml.FXML;
 
 public class AddController {
 
+    public void configurar(){
+
+    }
+
     @FXML
     public void onBack(){
-        Navegador.navegar("main-view.fxml", "Pedidos");
+        MainController controller =  Navegador.navegar("main-view.fxml", "Pedidos");
+        controller.configurar();
     }
+
 
 }

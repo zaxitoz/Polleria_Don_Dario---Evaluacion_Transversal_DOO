@@ -17,6 +17,7 @@ public class App extends Application {
         stage.setMinWidth(800);
 
         MainController controlador = Navegador.navegar("main-view.fxml", "Pedidos");
+        controlador.configurar();
         stage.show();
     }
 }

@@ -8,6 +8,11 @@ public class MainController {
     @FXML
     private Label welcomeText;
 
+    public void configurar(){
+
+    }
+
+
     @FXML
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
@@ -17,5 +22,6 @@ public class MainController {
     protected void onAddNew(){
 
         AddController controller = Navegador.navegar("add-view.fxml", "Agregar pedido");
+        controller.configurar();
     }
 }
