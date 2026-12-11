@@ -12,11 +12,15 @@ public abstract class PedidoAve {
 
     private int id;
     private String codigo;
+    private int idCliente;
+    private int idEstado;
     private double pesoKg;
     private double precioKg;
 
-    protected PedidoAve(String codigo, double pesoKg, double precioKg) {
+    protected PedidoAve(String codigo, int idCliente, int idEstado, double pesoKg, double precioKg) {
         setCodigo(codigo);
+        setIdCliente(idCliente);
+        setIdEstado(idEstado);
         setPesoKg(pesoKg);
         setPrecioKg(precioKg);
     }
@@ -40,6 +44,29 @@ public abstract class PedidoAve {
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }
         this.codigo = codigo.trim();
+    }
+
+    public int getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(int idCliente) {
+        if (idCliente <= 0) {
+            throw new IllegalArgumentException("Debe seleccionar un cliente.");
+        }
+        this.idCliente = idCliente;
+    }
+
+
+    public int getIdEstado() {
+        return idEstado;
+    }
+
+    public void setIdEstado(int idEstado) {
+        if (idEstado < 1 || idEstado > ESTADO.size()) {
+            throw new IllegalArgumentException("Estado no válido.");
+        }
+        this.idEstado = idEstado;
     }
 
     public double getPesoKg() {

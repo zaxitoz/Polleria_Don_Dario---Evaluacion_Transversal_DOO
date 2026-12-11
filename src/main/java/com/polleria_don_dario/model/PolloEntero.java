@@ -12,8 +12,9 @@ public class PolloEntero extends PedidoAve implements Rotulable{
     private String categoria;
     private boolean incluyeMenudencia;
 
-    public PolloEntero(String codigo, double pesoKg, double precioKg, String categoria, boolean incluyeMenudencia) {
-        super(codigo, pesoKg, precioKg);
+
+    public PolloEntero(String codigo, int idCliente, int idEstado, double pesoKg, double precioKg, String categoria, boolean incluyeMenudencia) {
+        super(codigo, idCliente, idEstado, pesoKg, precioKg);
         setCategoria(categoria);
         this.incluyeMenudencia = incluyeMenudencia;
     }

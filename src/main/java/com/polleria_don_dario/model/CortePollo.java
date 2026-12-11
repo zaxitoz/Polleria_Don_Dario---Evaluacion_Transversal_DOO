@@ -12,8 +12,8 @@ public class CortePollo extends PedidoAve implements Rotulable{
     private String corte;
     private boolean deshuesado;
 
-    public CortePollo(String codigo, double pesoKg, double precioKg, String corte, boolean deshuesado) {
-        super(codigo, pesoKg, precioKg);
+    public CortePollo(String codigo, int idCliente, int idEstado, double pesoKg, double precioKg, String corte, boolean deshuesado) {
+        super(codigo, idCliente, idEstado, pesoKg, precioKg);
         setCorte(corte);
         this.deshuesado = deshuesado;
     }
