@@ -24,10 +24,8 @@ CREATE TABLE tipo_pedido (
 CREATE TABLE estado_pedido (
     id_estado INT         NOT NULL,
     nombre    VARCHAR(20) NOT NULL,
-    orden     INT         NOT NULL,
     CONSTRAINT pk_estado_pedido PRIMARY KEY (id_estado),
     CONSTRAINT uq_estado_pedido_nombre UNIQUE (nombre),
-    CONSTRAINT uq_estado_pedido_orden UNIQUE (orden)
 );
 
 CREATE TABLE pedido_ave (
