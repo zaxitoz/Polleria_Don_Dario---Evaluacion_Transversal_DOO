@@ -74,8 +74,11 @@ public abstract class PedidoAve {
     }
 
     public void setPesoKg(double pesoKg) {
-        if (pesoKg < PESO_MINIMO || pesoKg > PESO_MAXIMO) {
+        if (pesoKg <= 0) {
             throw new IllegalArgumentException("El peso en kg debe ser mayor a 0.");
+        }
+        if (pesoKg < PESO_MINIMO || pesoKg > PESO_MAXIMO) {
+            throw new IllegalArgumentException("El peso en kg debe estar entre " + PESO_MINIMO + " y " + PESO_MAXIMO + ".");
         }
         this.pesoKg = pesoKg;
     }
@@ -84,8 +87,11 @@ public abstract class PedidoAve {
         return precioKg;
     }
     public void setPrecioKg(double precioKg) {
-        if (precioKg < PRECIO_MINIMO || precioKg > PRECIO_MAXIMO) {
+        if (precioKg <= 0) {
             throw new IllegalArgumentException("El precio por kg debe ser mayor a 0.");
+        }
+        if (precioKg < PRECIO_MINIMO || precioKg > PRECIO_MAXIMO) {
+            throw new IllegalArgumentException("El precio por kg debe estar entre " + PRECIO_MINIMO + " y " + PRECIO_MAXIMO + ".");
         }
         this.precioKg = precioKg;
     }
