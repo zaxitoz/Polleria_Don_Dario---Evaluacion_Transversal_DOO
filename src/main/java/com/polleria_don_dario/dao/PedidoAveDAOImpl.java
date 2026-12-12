@@ -107,7 +107,10 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10, Types.VARCHAR);
             }
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas != 1) {
+                throw new SQLException("Se esperaba insertar 1 fila y se insertaron " + filas + ".");
+            }
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
                     pedidoAve.setId(keys.getInt(1));
@@ -116,7 +119,7 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
                 }
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("No fue posible registrar el artefacto en la base de datos.", e);
+            throw new PersistenciaException("No fue posible registrar el pedido en la base de datos.", e);
         }
 
 
@@ -157,7 +160,10 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
                 ps.setNull(9, Types.VARCHAR);
             }
             ps.setInt(10, pedidoAve.getId());
-            ps.executeUpdate();
+
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No existe un pedido con el identificador " + pedidoAve.getId() + ".");
+            }
 
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible actualizar los datos del pedido.", e);
@@ -171,7 +177,10 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No existe un pedido con el identificador " + id + ".");
+            }
 
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible eliminar el pedido.", e);

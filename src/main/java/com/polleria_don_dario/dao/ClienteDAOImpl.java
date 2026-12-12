@@ -55,7 +55,10 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(1, cliente.getRut());
             ps.setString(2, cliente.getNombre());
             ps.setString(3, cliente.getTelefono());
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas != 1) {
+                throw new SQLException("Se esperaba insertar 1 fila y se insertaron " + filas + ".");
+            }
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -85,7 +88,10 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(2, cliente.getNombre());
             ps.setString(3, cliente.getTelefono());
             ps.setInt(4, cliente.getId());
-            ps.executeUpdate();
+
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No existe un cliente con el identificador " + cliente.getId() + ".");
+            }
 
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible actualizar los datos del cliente.", e);
@@ -100,7 +106,10 @@ public class ClienteDAOImpl implements ClienteDAO {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
-            ps.executeUpdate();
+
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No existe un cliente con el identificador " + id + ".");
+            }
 
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible eliminar el cliente (puede tener pedidos asociados).", e);
