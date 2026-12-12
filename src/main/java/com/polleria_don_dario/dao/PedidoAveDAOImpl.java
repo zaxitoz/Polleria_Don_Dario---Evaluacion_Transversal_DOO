@@ -59,7 +59,7 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
                             pesoKg,
                             precioKg,
                             rs.getString("categoria"),
-                            rs.getBoolean("incliye_menudencia")
+                            rs.getBoolean("incluye_menudencia")
                     );
                 }
                 pedidoAve.setId(id);
@@ -85,9 +85,9 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             if (pedidoAve instanceof CortePollo corte) {
                 ps.setString(1, corte.getCodigo());
-                //ps.setInt(2, corte.getIdCliente());
+                ps.setInt(2, corte.getIdCliente());
                 ps.setInt(3, TIPO_CORTE);
-                //ps.setInt(4, corte.getIdEstado());
+                ps.setInt(4, corte.getIdEstado());
                 ps.setDouble(5, corte.getPesoKg());
                 ps.setDouble(6, corte.getPrecioKg());
                 ps.setNull(7, Types.VARCHAR);
@@ -97,9 +97,9 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
 
             } else if (pedidoAve instanceof PolloEntero entero) {
                 ps.setString(1, entero.getCodigo());
-                //ps.setInt(2, entero.getIdCliente());
+                ps.setInt(2, entero.getIdCliente());
                 ps.setInt(3, TIPO_ENTERO);
-                //ps.setInt(4, entero.getIdEstado());
+                ps.setInt(4, entero.getIdEstado());
                 ps.setDouble(5, entero.getPesoKg());
                 ps.setDouble(6, entero.getPrecioKg());
                 ps.setString(7, entero.getCategoria());
@@ -114,7 +114,7 @@ public class PedidoAveDAOImpl implements PedidoAveDAO{
                 } else {
                     throw new SQLException("No se obtuvo el identificador generado del pedido.");
                 }
-                }
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("No fue posible registrar el artefacto en la base de datos.", e);
         }

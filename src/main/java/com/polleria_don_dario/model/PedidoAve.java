@@ -8,7 +8,7 @@ public abstract class PedidoAve {
     public static final double PESO_MINIMO = 0.01;
     public static final double PESO_MAXIMO = 100.0;
     public static final int PRECIO_MINIMO = 1;
-    public static final int PRECIO_MAXIMO = 50000;
+    public static final int PRECIO_MAXIMO = 999999;
 
     private int id;
     private String codigo;
