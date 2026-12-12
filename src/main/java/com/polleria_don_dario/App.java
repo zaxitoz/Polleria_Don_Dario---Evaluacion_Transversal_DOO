@@ -5,8 +5,6 @@ import com.polleria_don_dario.dao.ClienteDAOImpl;
 import com.polleria_don_dario.dao.PedidoAveDAOImpl;
 import com.polleria_don_dario.repository.PedidoAveRepository;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -22,7 +20,7 @@ public class App extends Application {
         // Único lugar que conoce las implementaciones JDBC jeje estas sese inyectan en el Repository.
         PedidoAveRepository repositorio = new PedidoAveRepository(new PedidoAveDAOImpl(), new ClienteDAOImpl());
 
-        MainController controlador = Navegador.navegar("main-view.fxml", "Pedidos");
+        MainController controlador = Navegador.abrirVistaPrincipal();
         controlador.configurar(repositorio);
         stage.show();
     }

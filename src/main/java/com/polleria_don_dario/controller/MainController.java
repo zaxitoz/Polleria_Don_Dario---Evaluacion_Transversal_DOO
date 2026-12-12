@@ -100,8 +100,7 @@ public class MainController {
     @FXML
     protected void onNuevoPedido() {
         // Abre el formulario en una ventana aparte y espera a que se cierre.
-        Navegador.<AddController>abrirVentana("add-view.fxml", "Agregar pedido",
-                controller -> controller.configurar(null, repositorio));
+        Navegador.abrirFormulario("Agregar pedido", null, repositorio);
         cargarDatos();
     }
 
@@ -112,8 +111,7 @@ public class MainController {
             lblMensaje.setText("Seleccione un pedido de la tabla para editarlo.");
             return;
         }
-        Navegador.<AddController>abrirVentana("add-view.fxml", "Editar pedido",
-                controller -> controller.configurar(seleccionado, repositorio));
+        Navegador.abrirFormulario("Editar pedido", seleccionado, repositorio);
         cargarDatos();
     }
 
@@ -151,6 +149,7 @@ public class MainController {
             lblMensaje.setText("Seleccione un pedido de la tabla para ver su rótulo.");
             return;
         }
+        // Rotulable es el contrato común: cada tipo arma su propio rótulo.
         if (seleccionado instanceof Rotulable rotulable) {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Rótulo");
